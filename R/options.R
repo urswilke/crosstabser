@@ -231,6 +231,18 @@ set_qtab_params.qtab_params_mdg <- function(params, mapping) {
   }
 
   params$rowvars_valid_qtab <- params$RowVar
+  invalid_and_rowvar <- intersect(params[["RowVar"]], params[["Unguelt"]])
+  if (length(invalid_and_rowvar) > 0) {
+    error_msg <- paste(
+      c(
+        "These variables occur in RowVar & Unguelt:",
+        invalid_and_rowvar,
+        "Please make sure that they are only specified once!"
+      ),
+      collapse = "\n"
+    )
+    stop(error_msg)
+  }
   params$rowvars_qtab <- c(params[["RowVar"]], params[["Unguelt"]])
   # TODO: instead of refering to the elements in l_selvar later use helper methods to generate what's needed ?
   if (!is.null(params$SelVar)) {

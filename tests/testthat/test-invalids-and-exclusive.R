@@ -28,10 +28,27 @@ m_rm_invalids <- Tabula$new(
   df,
   mapping_file,
 )
-m_rm_invalids
 test_that("mcg tables with invalids & Exclusive are reproduced", {
   testthat::expect_snapshot(m_rm_invalids)
 })
+
+
+# Throw error if RowVar & Unguelt have common mdg variables:
+dfq <- tibble::tribble(
+  ~Title,                              ~Type, ~RowVar,               ~Unguelt,    ~Exclusive,
+  "mdg with invalids",                 "mdg", "q1_1 q1_2 q1_3",      "q1_3 q1_4", NA,
+)
+mapping_file = list(Questions = dfq)
+error_string <- "These variables occur in RowVar & Unguelt:
+q1_3
+Please make sure that they are only specified once!"
+testthat::expect_error(
+  m_rm_invalids <- Tabula$new(
+    df,
+    mapping_file,
+  ),
+  error_string
+)
 
 
 # global filter:
