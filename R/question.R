@@ -192,7 +192,7 @@ process_selval <- function(qrow_params, mapping) {
     selvar_vallabs[match(selvals, selvar_vallabs)] |> names()
   )
 
-  purrr::pmap(
+  res <- purrr::pmap(
     list(
       res0,
       subtitles,
@@ -200,6 +200,14 @@ process_selval <- function(qrow_params, mapping) {
     ),
     edit_selval_info
   )
+
+  # This is needed if there are duplicate `SelVal`s
+  # (e.g. when the label is modified for the second one):
+  all_selvals <- res |> purrr::map_chr("SelVal")
+  i_selval <- tibble::tibble(all_selvals) |>
+    dplyr::mutate(i_selval = dplyr::row_number(), .by = "all_selvals") |>
+    dplyr::pull(i_selval)
+  res |> purrr::map2(i_selval, \(x, y) x |> append(list(i_selval = y)))
 }
 
 edit_selval_info <- function(x, subtitle, selval) {
