@@ -190,6 +190,30 @@ row_table_body.qtab_type_mcg <- row_table_body.qtab_type_cat <- function(qtab) {
 
   vallabs <- qtab$.__enclos_env__$private$get_row_labels()
 
+  # TODO: The following should only occur for mcg... ->separate method from cat?
+  if (anyDuplicated(vallabs)) {
+    dupli_labels <- vallabs |>
+      tibble::enframe("vallab") |>
+      dplyr::summarise(
+        n = dplyr::n(),
+        vallabs = vallab |> paste(collapse = "  &  "),
+        .by = "value"
+      ) |>
+      dplyr::filter(n > 1) |>
+      dplyr::select(-n) |>
+      tidyr::unite(temp, value, vallabs, sep = ": ") |>
+      dplyr::pull() |>
+      paste(collapse = "\n")
+    warn_message <- paste(
+      c(
+        "The following values have multiple value labels. Only the first ones are used:",
+        dupli_labels
+      ),
+      collapse = "\n"
+    )
+    warning(warn_message)
+  }
+
   # the following is equivalent to (but faster with base R):
   # vallab_table <- vallabs |>
   #   tibble::enframe("vallab", "val") |>
