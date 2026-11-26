@@ -49,7 +49,7 @@ Qrow <- R6::R6Class(
                 lapply(\(x) Qtab$new(x, mapping))
             },
             warning = function(w) {
-              self$log$warn <- utils::capture.output(w)[-1] |> paste(collapse = "\n")
+              self$log$warn <- utils::capture.output(w) |> paste(collapse = "\n")
               if (verbose) w |> conditionMessage() |> message()
               tryInvokeRestart("muffleWarning")
             }
