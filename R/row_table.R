@@ -338,6 +338,23 @@ row_table_body.qtab_type_mdg <- function(qtab) {
     )
     rowvars_valid <- rowvars_valid |> append("valid_no_entry")
   }
+
+  if (qtab$p$RvEmp %||% FALSE) {
+    df_rowvar_long <- qtab$d$df_rowvar_long[qtab$d$df_rowvar_long$val_to_count,]
+    rowvars_valid <-
+      rowvars_valid[rowvars_valid %in% (unique(df_rowvar_long$rowvar))]
+
+    # TODO: find better way to deal with MdgMissValid & RvEmp = "EXCLUDE" (?):
+    # ( I believe qtab$d$stats_rows$valid_no_entry can be 0-row or NULL... )
+    if (length(qtab$d$stats_rows$valid_no_entry$row) > 0) {
+      rowvars_valid <-
+        rowvars_valid |>
+        append("valid_no_entry")
+    }
+    label_table <-
+      label_table[label_table$var %in% rowvars_valid, ]
+  }
+
   n_vals <- nrow(label_table)
 
   label_table <- label_table[rep(seq_len(n_vals), each = 2),]

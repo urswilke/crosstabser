@@ -83,6 +83,66 @@
                            in %   33.3    50     0
       
       $`7 - _row_7: 1`
+      # mdg with invalids & RvEmp
+                                 TOTAL age   -----
+                                       18-39 40+  
+      TOTAL                abs     3       2     1
+      Sum of valid answe…  abs     3       1     2
+      Choice 1             abs     1       0     1
+                           in %   50       0   100
+      Choice 2             abs     2       1     1
+                           in %  100     100   100
+      VALID CASES          abs     2       1     1
+                           in %   66.7    50   100
+      Choice 3             abs     1       1     0
+                           in %   33.3    50     0
+      
+      $`8 - _row_8: 1`
+      # mdg with invalids, RvEmp & MdgMissValid
+                                 TOTAL age   -----
+                                       18-39 40+  
+      TOTAL                abs     4       2     1
+      Sum of valid answe…  abs     4       1     2
+      Choice 1             abs     1       0     1
+                           in %   33.3     0   100
+      Choice 2             abs     2       1     1
+                           in %   66.7   100   100
+      label for no entry…  abs     1       0     0
+                           in %   33.3     0     0
+      VALID CASES          abs     3       1     1
+                           in %   75      50   100
+      Choice 3             abs     1       1     0
+                           in %   25      50     0
+      
+      $`9 - _row_9: 1`
+      # mdg with invalids, exclusive & RvEmp
+                                 TOTAL age   -----
+                                       18-39 40+  
+      TOTAL                abs     3       2     1
+      Sum of valid answe…  abs     2       1     1
+      Choice 2             abs     2       1     1
+                           in %  100     100   100
+      VALID CASES          abs     2       1     1
+                           in %   66.7    50   100
+      Choice 3             abs     1       1     0
+                           in %   33.3    50     0
+      
+      $`10 - _row_10: 1`
+      # mdg with invalids, exclusive, RvEmp & MdgMissValid
+                                 TOTAL age   -----
+                                       18-39 40+  
+      TOTAL                abs     4       2     1
+      Sum of valid answe…  abs     3       1     1
+      Choice 2             abs     2       1     1
+                           in %   66.7   100   100
+      label for no entry…  abs     1       0     0
+                           in %   33.3     0     0
+      VALID CASES          abs     3       1     1
+                           in %   75      50   100
+      Choice 3             abs     1       1     0
+                           in %   25      50     0
+      
+      $`11 - _row_11: 1`
       # mcg with non-labelled non-exclusively occurring value
                                  TOTAL age   -----
                                        18-39 40+  
@@ -99,7 +159,7 @@
       VALID CASES          abs     3       2     1
                            in %  100     100   100
       
-      $`8 - _row_8: 1`
+      $`12 - _row_12: 1`
       # mcg with 1 non-labelled non-exclusively occurring and 1 labelled
       #   non-occurring value
                                  TOTAL age   -----
