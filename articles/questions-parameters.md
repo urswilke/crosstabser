@@ -130,20 +130,23 @@ crosstabs:
 - `RvEmp`: If set to `"EXCLUDE"` Rows of values in the resulting tables
   with 0 counts will be removed.
 - `Categories`:
-  - For `Type = mcg` & `cat`, there are two different possibilities to
-    use this parameter:
+  - For `Type = mcg` & `cat`, there are different possibilities to use
+    this parameter:
 
-    1.  Space-separated numeric values: Only rows with these values will
-        be shown in the valid details of the table.
-    2.  A string of the form
-        `"subtotal='OVERCODE 1'1,2,subtotal='OVERCODE 2'3,4,subtotal='OTHERS'othernm"`:
-        This will add rows with overcodes. Under the first overcode row
-        `"OVERCODE 1"`, it will list the rows with the values 1 & 2.
-        Under the overcode row `"OVERCODE 2"`, it will list the rows
-        with the values 3 & 4. The optional overcode `"OTHERS"` will
-        list all the remaining valid codes. For `mcg`, this counts
-        maximally once per respondent multiple occurring codes of one
-        overcode.
+    - Space-separated numeric values (for instance: `"1 2 3"`): Only
+      rows with these values will be shown in the valid details of the
+      table.
+    - A string of the form:\
+      `"subtotal='OVERCODE 1'1,2,subtotal='OVERCODE 2'3,4,subtotal='OTHERS'othernm"`\
+      This will add rows with overcodes. Under the first overcode row
+      `"OVERCODE 1"`, it will list the rows with the values 1 & 2. Under
+      the overcode row `"OVERCODE 2"`, it will list the rows with the
+      values 3 & 4. The optional overcode `"OTHERS"` will list all the
+      remaining valid codes. For `mcg`, this counts maximally once per
+      respondent multiple occurring codes of one overcode.
+    - You can also use single categories in the beginning, followed by
+      overcodes, for instance:\
+      `"5 6 subtotal='OVERCODE 1'1,2,subtotal='OVERCODE 2'3,4,subtotal='OTHERS'othernm"`
 
   - For `Type = mdg`:
 
