@@ -188,6 +188,15 @@ set_qtab_params.default <- function(params, mapping) {
   } else {
     params$Mult <- TRUE
   }
+  if (!is.null(params$Categories)) {
+    params$Categories <-
+      params$Categories |>
+      stringr::str_replace_all("OTHERNM", "othernm") |>
+      # The following 2 lines were designed for mcg.
+      # TODO: perhaps find a better syntax?
+      stringr::str_replace_all("SUBTOTAL", "subtotal") |>
+      stringr::str_replace_all('"', "'")
+  }
 
   params$filter_vars <- params$Filter |>
     extract_var_names()

@@ -207,11 +207,6 @@ treat_categories.qtab_type_cat <- treat_categories.qtab_type_mcg <- function(qta
   if (is.null(qtab$p$Categories)) {
     return()
   }
-  qtab$p$Categories <-
-    qtab$p$Categories |>
-    stringr::str_replace_all("OTHERNM", "othernm") |>
-    stringr::str_replace_all("SUBTOTAL", "subtotal") |>
-    stringr::str_replace_all('"', "'")
   cats <- qtab$p$Categories
   cat_strings <- cats |>
     stringr::str_remove_all("subtotal='.*?'") |>

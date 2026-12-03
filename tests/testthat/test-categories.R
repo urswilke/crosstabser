@@ -23,7 +23,7 @@ dfq <- tibble::tribble(
   "mcg w duplicate row labels",               "mcg", "q1dupl q2dupl",       "subtotal=\"OVERCODE 1\"1,3,subtotal='OTHERS'othernm", NA, NA, "EXCLUDE", NA,
   "mcg with single 'Categories' & OVERCODES", "mcg", "q1n1 q1n2",           "1 3 subtotal='OTHERS'othernm", NA, NA, NA, NA,
   "same with RvEmp",                          "mcg", "q1n1 q1n2",           "1 3 subtotal='OTHERS'othernm", NA, NA, "EXCLUDE", NA,
-  "mdg with OVERCODES & othernm",             "mdg", "q2_1 q2_2 q2_3 q2_4", "q2_1 q2_2:OVERCODE 1,q2_3:OVERCODE 2,othernm:OTHERS' LABEL", NA, NA, NA, NA,
+  "mdg with OVERCODES & othernm",             "mdg", "q2_1 q2_2 q2_3 q2_4", "q2_1 q2_2:OVERCODE 1,q2_3:OVERCODE 2,OTHERNM:OTHERS' LABEL", NA, NA, NA, NA,
 )
 
 mapping_file = list(Questions = dfq, Macro = list(ColVar = "age"))
