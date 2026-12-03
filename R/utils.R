@@ -90,7 +90,8 @@ add_exclusive_info <- function(df_rows_long, exclusives, choice_col) {
   res
 }
 
-line_break <- if (Sys.info()[['sysname']] == "Windows") "\r\n" else "\n"
+line_break <- "\r\n"#if (Sys.info()[['sysname']] == "Windows") "\r\n" else "\n"
+
 
 extract_var_names <- function(x) {
   if (length(x) == 0) {
