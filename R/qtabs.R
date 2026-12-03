@@ -308,15 +308,36 @@ treat_categories.qtab_type_mdg <- function(qtab) {
     return()
   }
   l_cats <- cats |>
-    strsplit(",") |>
+    strsplit(", *") |>
     _[[1]] |>
     strsplit(":")
   l_cats <- l_cats |>
     purrr::map_chr(\(x) x[1]) |>
     strsplit(" +") |>
     purrr::set_names(l_cats |> purrr::map_chr(\(x) x[2]))
+  idx_othernm <- l_cats == "othernm"
+
+  other_vars <- qtab$p$RowVar |> setdiff(unlist(l_cats, use.names = FALSE))
+  if (!any(idx_othernm) & length(other_vars) > 0) {
+    err_msg <- paste(
+      c(
+        "When specifying overcodes in `Categories`,",
+        "you must cover all variables in RowVar,",
+        "or add the 'othernm' part in the end.",
+        "Add the following in the end of `Categories`:\n",
+        ",othernm:<PUT-OVERCODE-LABEL-HERE>",
+        "The following variables are lacking in `Categories`:",
+        other_vars
+      ),
+      collapse = "\n"
+    )
+    stop(err_msg)
+  }
+  if (any(idx_othernm)) {
+    l_cats[idx_othernm][[1]] <- other_vars
+  }
   cat_var_names <- unlist(l_cats, use.names = FALSE)
-  var_names_in_data <- cat_var_names %in% names(qtab$m$dat_mod)
+  var_names_in_data <- setdiff(cat_var_names, "othernm") %in% names(qtab$m$dat_mod)
   if (any(!var_names_in_data)) {
     stop(
       "There are variable names defined in 'Categories' that aren't in the data:\n",
@@ -326,7 +347,9 @@ treat_categories.qtab_type_mdg <- function(qtab) {
 
   qtab$p$overcodes <- l_cats
 
-  df_rowvar_long_oc <- qtab$d$df_rowvar_long
+  df_rowvar_long <- qtab$d$df_rowvar_long
+
+  df_rowvar_long_oc <- df_rowvar_long
   lookup <- l_cats |>
     unname() |>
     tibble::enframe() |>
