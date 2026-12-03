@@ -3,7 +3,7 @@
 
 matrix:
   IMAGE:
-    - rocker/verse
+    - rocker/tidyverse
 
 when:
   - branch: "${CI_REPO_DEFAULT_BRANCH}"
