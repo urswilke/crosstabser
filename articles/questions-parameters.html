@@ -313,6 +313,14 @@ add rows with overcodes. Under the first overcode row
 <code>q2_1</code> &amp; <code>q2_2</code>. Under the overcode row
 <code>"OVERCODE 2"</code>, it will list the rows of the variables
 <code>q2_3</code> &amp; <code>q2_4</code>.</li>
+<li>
+<code>"q2_1 q2_2:OVERCODE 1,othernm:OVERCODE 2"</code>: Under the
+first overcode row <code>"OVERCODE 1"</code>, it will list the rows of
+the variables <code>q2_1</code> &amp; <code>q2_2</code>. Under the
+overcode row <code>"OVERCODE 2"</code>, it will list the rows of all the
+remaining variables in <code>RowVar</code>. When there are remaining
+variables in <code>RowVar</code>, the <code>"othernm"</code> part is
+mandatory, and will throw an informative error without.</li>
 </ul>
 </li>
 </ul>

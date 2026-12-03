@@ -155,6 +155,12 @@ crosstabs:
       will list the rows of the variables `q2_1` & `q2_2`. Under the
       overcode row `"OVERCODE 2"`, it will list the rows of the
       variables `q2_3` & `q2_4`.
+    - `"q2_1 q2_2:OVERCODE 1,othernm:OVERCODE 2"`: Under the first
+      overcode row `"OVERCODE 1"`, it will list the rows of the
+      variables `q2_1` & `q2_2`. Under the overcode row `"OVERCODE 2"`,
+      it will list the rows of all the remaining variables in `RowVar`.
+      When there are remaining variables in `RowVar`, the `"othernm"`
+      part is mandatory, and will throw an informative error without.
 - `Sort`: Possibility to resort the columns showing the categories in
   the table alphanumerically or by share;\
   Examples:
