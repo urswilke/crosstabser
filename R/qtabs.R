@@ -229,8 +229,7 @@ treat_categories.qtab_type_cat <- treat_categories.qtab_type_mcg <- function(qta
     other_valids <- occurring_valids |> setdiff(occurring_vals)
     occurring_vals <- occurring_vals[-n] |> c(other_valids)
   }
-
-  if (any(is.na(occurring_vals))) {
+  if (stringr::str_detect(cats, "subtotal")) {
     qtab$p$overcodes <- extract_overcode_data_mcg(qtab)
   } else {
     qtab$p$Categories <- occurring_vals
@@ -255,6 +254,13 @@ treat_categories.qtab_type_cat <- treat_categories.qtab_type_mcg <- function(qta
   }
 }
 extract_overcode_data_mcg <- function(qtab) {
+  single_cats <- qtab$p$Categories |>
+    stringr::str_extract_all("\\d+ ") |>
+    _[[1]] |>
+    # stringr::str_trim() |>
+    as.numeric()
+  qtab$p$single_cats <- single_cats
+
   l <- qtab$p$Categories |>
     stringr::str_extract_all("subtotal='.*?'(\\d+(,\\d+)*|othernm)") |>
     _[[1]] |>
@@ -266,7 +272,7 @@ extract_overcode_data_mcg <- function(qtab) {
   codes[!codes_raw %in% "othernm"] <- codes_raw[!codes_raw %in% "othernm"] |> strsplit(",") |> lapply(as.numeric)
   codes[codes_raw %in% "othernm"] <- setdiff(
     qtab$.__enclos_env__$private$get_row_labels(),
-    unlist(codes)
+    c(single_cats, unlist(codes))
   ) |>
     setdiff(qtab$p[["Unguelt"]]) |>
     list()
