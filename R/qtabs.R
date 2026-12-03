@@ -204,10 +204,15 @@ treat_categories.default <- function(qtab) {
 }
 #' @export
 treat_categories.qtab_type_cat <- treat_categories.qtab_type_mcg <- function(qtab) {
-  cats <- qtab$p$Categories
-  if (is.null(cats)) {
+  if (is.null(qtab$p$Categories)) {
     return()
   }
+  qtab$p$Categories <-
+    qtab$p$Categories |>
+    stringr::str_replace_all("OTHERNM", "othernm") |>
+    stringr::str_replace_all("SUBTOTAL", "subtotal") |>
+    stringr::str_replace_all('"', "'")
+  cats <- qtab$p$Categories
   cat_strings <- cats |>
     split_cell("[ ,]+") |>
     _[[1]]
@@ -216,7 +221,7 @@ treat_categories.qtab_type_cat <- treat_categories.qtab_type_mcg <- function(qta
     suppressWarnings()
 
   n <- length(cat_strings)
-  if (tolower(cat_strings[n]) == "othernm") {
+  if (stringr::str_detect(cat_strings[n], "othernm")) {
     occurring_valids <- qtab$d$df_rowvar_long$rowval |>
       unique() |>
       setdiff(c(NA, qtab$p[["Unguelt"]])) |>
@@ -251,12 +256,12 @@ treat_categories.qtab_type_cat <- treat_categories.qtab_type_mcg <- function(qta
 }
 extract_overcode_data_mcg <- function(qtab) {
   l <- qtab$p$Categories |>
-    stringr::str_extract_all("subtotal=(['\"]).*?\\1(\\d+(,\\d+)*|othernm)") |>
+    stringr::str_extract_all("subtotal='.*?'(\\d+(,\\d+)*|othernm)") |>
     _[[1]] |>
     stringr::str_remove("^subtotal=")
-  overcodes <- l |> stringr::str_extract("(?<=['\"]).*(?=['\"])")
+  overcodes <- l |> stringr::str_extract("(?<=').*(?=')")
 
-  codes_raw <- l |> stringr::str_remove(".*['\"]")
+  codes_raw <- l |> stringr::str_remove(".*'")
   codes <- vector("list", length(codes_raw))
   codes[!codes_raw %in% "othernm"] <- codes_raw[!codes_raw %in% "othernm"] |> strsplit(",") |> lapply(as.numeric)
   codes[codes_raw %in% "othernm"] <- setdiff(
