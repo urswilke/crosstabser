@@ -61,6 +61,12 @@
                            in %     40     0    50    50
       ch3                  abs       3     0     2     1
                            in %     60     0   100    50
+      OTHERS               abs       3     1     1     1
+                           in %     60   100    50    50
+      ch2                  abs       3     1     1     1
+                           in %     60   100    50    50
+      ch4                  abs       0     0     0     0
+                           in %      0     0     0     0
       VALID CASES          abs       5     1     2     2
                            in %    100   100   100   100
       

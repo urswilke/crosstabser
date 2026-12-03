@@ -214,6 +214,7 @@ treat_categories.qtab_type_cat <- treat_categories.qtab_type_mcg <- function(qta
     stringr::str_replace_all('"', "'")
   cats <- qtab$p$Categories
   cat_strings <- cats |>
+    stringr::str_remove_all("subtotal='.*?'") |>
     split_cell("[ ,]+") |>
     _[[1]]
   occurring_vals <- cat_strings |>
@@ -221,12 +222,32 @@ treat_categories.qtab_type_cat <- treat_categories.qtab_type_mcg <- function(qta
     suppressWarnings()
 
   n <- length(cat_strings)
+  occurring_valids <- qtab$d$df_rowvar_long$rowval |>
+    unique() |>
+    setdiff(c(NA, qtab$p[["Unguelt"]])) |>
+    sort()
+  other_valids <- occurring_valids |> setdiff(occurring_vals)
+  if (
+    stringr::str_detect(qtab$p$Categories, "subtotal") &&
+    !stringr::str_detect(qtab$p$Categories, "othernm") &&
+    length(other_valids) > 0
+  ) {
+    err_msg <- paste(
+      c(
+        "When specifying overcodes in `Categories`,",
+        "you must cover all occurring values,",
+        "or add the 'othernm' part in the end.",
+        "Add the following string in the end:\n",
+        "subtotal='<PUT-OVERCODE-LABEL-HERE>'othernm\n",
+        "The following values occur without being tabulated:",
+        other_valids
+      ),
+      collapse = "\n"
+    )
+    stop(err_msg)
+  }
+
   if (stringr::str_detect(cat_strings[n], "othernm")) {
-    occurring_valids <- qtab$d$df_rowvar_long$rowval |>
-      unique() |>
-      setdiff(c(NA, qtab$p[["Unguelt"]])) |>
-      sort()
-    other_valids <- occurring_valids |> setdiff(occurring_vals)
     occurring_vals <- occurring_vals[-n] |> c(other_valids)
   }
   if (stringr::str_detect(cats, "subtotal")) {
