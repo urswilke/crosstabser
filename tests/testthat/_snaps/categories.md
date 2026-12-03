@@ -61,6 +61,12 @@
                            in %     40     0    50    50
       ch3                  abs       3     0     2     1
                            in %     60     0   100    50
+      OTHERS               abs       3     1     1     1
+                           in %     60   100    50    50
+      ch2                  abs       3     1     1     1
+                           in %     60   100    50    50
+      ch4                  abs       0     0     0     0
+                           in %      0     0     0     0
       VALID CASES          abs       5     1     2     2
                            in %    100   100   100   100
       
@@ -202,6 +208,42 @@
                            in %     40   100     0    50
       ch1&2                abs       2     1     0     1
                            in %     40   100     0    50
+      VALID CASES          abs       5     1     2     2
+                           in %    100   100   100   100
+      
+      $`11 - _row_11: 1`
+      # mcg with single 'Categories' & OVERCODES
+                                 TOTAL age   ----- -----
+                                       18-39 40-59 60+  
+      TOTAL                abs       5     1     2     2
+      Sum of valid answe…  abs       8     1     4     3
+      ch1                  abs       2     0     1     1
+                           in %     40     0    50    50
+      ch3                  abs       3     0     2     1
+                           in %     60     0   100    50
+      OTHERS               abs       3     1     1     1
+                           in %     60   100    50    50
+      ch2                  abs       3     1     1     1
+                           in %     60   100    50    50
+      ch4                  abs       0     0     0     0
+                           in %      0     0     0     0
+      VALID CASES          abs       5     1     2     2
+                           in %    100   100   100   100
+      
+      $`12 - _row_12: 1`
+      # same with RvEmp
+                                 TOTAL age   ----- -----
+                                       18-39 40-59 60+  
+      TOTAL                abs       5     1     2     2
+      Sum of valid answe…  abs       8     1     4     3
+      ch1                  abs       2     0     1     1
+                           in %     40     0    50    50
+      ch3                  abs       3     0     2     1
+                           in %     60     0   100    50
+      OTHERS               abs       3     1     1     1
+                           in %     60   100    50    50
+      ch2                  abs       3     1     1     1
+                           in %     60   100    50    50
       VALID CASES          abs       5     1     2     2
                            in %    100   100   100   100
       

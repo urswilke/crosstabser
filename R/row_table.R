@@ -237,8 +237,8 @@ row_table_body.qtab_type_mcg <- row_table_body.qtab_type_cat <- function(qtab) {
   if (!is.null(qtab$p$Categories)) {
     overcodes <- qtab$p$overcodes
     if (!is.null(overcodes)) {
-      label_vec <- c()
-      hi_val <- max(qtab$.__enclos_env__$private$get_row_labels())
+      label_vec <- vallabs[vallabs %in% qtab$p$single_cats]
+      hi_val <- max(vallabs)
       for (i in seq_along(overcodes)) {
         label_vec <- c(label_vec, (i + hi_val) |> purrr::set_names(overcodes[i] |> names()))
         label_vec <- c(label_vec, vallabs[vallabs %in% overcodes[[i]]])
