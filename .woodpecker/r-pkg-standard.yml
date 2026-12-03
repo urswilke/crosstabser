@@ -84,7 +84,7 @@ variables:
           )
 
           install.packages("pak", repos = pak_repo)
-          pak::local_install_dev_deps()
+          pak::local_install_dev_deps(upgrade = FALSE)
           END
 
   step_check: &check
